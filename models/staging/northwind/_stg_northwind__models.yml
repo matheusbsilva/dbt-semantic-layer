@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: stg_northwind__orders
+    description: Cleaned order headers, one row per order.
+    columns:
+      - name: order_id
+        description: Primary key.
+        data_tests: [unique, not_null]
+      - name: customer_id
+        description: FK to the customer that placed the order.
+      - name: employee_id
+        description: FK to the sales employee responsible for the order.
+      - name: shipper_id
+        description: FK to the shipping company.
+
+  - name: stg_northwind__order_details
+    description: Cleaned order line items, one row per product per order.
+    columns:
+      - name: order_id
+        description: FK to the order header.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_northwind__orders')
+                field: order_id
+      - name: product_id
+        description: FK to the product.
+        data_tests: [not_null]
+      - name: discount_rate
+        description: Fractional discount applied to the line (0.0 - 1.0).
+
+  - name: stg_northwind__products
+    description: Cleaned product master.
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+
+  - name: stg_northwind__categories
+    description: Cleaned product categories (binary picture column dropped).
+    columns:
+      - name: category_id
+        data_tests: [unique, not_null]
+
+  - name: stg_northwind__suppliers
+    description: Cleaned supplier master.
+    columns:
+      - name: supplier_id
+        data_tests: [unique, not_null]
+
+  - name: stg_northwind__customers
+    description: Cleaned customer master.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+
+  - name: stg_northwind__employees
+    description: Cleaned employee master (binary photo column dropped).
+    columns:
+      - name: employee_id
+        data_tests: [unique, not_null]
+      - name: manager_employee_id
+        description: Self-referencing FK to the employee's manager (nullable).
+
+  - name: stg_northwind__shippers
+    description: Cleaned shipping companies.
+    columns:
+      - name: shipper_id
+        data_tests: [unique, not_null]
+
+  - name: stg_northwind__territories
+    description: Cleaned sales territories.
+    columns:
+      - name: territory_id
+        data_tests: [unique, not_null]
+
+  - name: stg_northwind__employee_territories
+    description: Employee-to-territory bridge.
+    columns:
+      - name: employee_id
+        data_tests: [not_null]
+      - name: territory_id
+        data_tests: [not_null]

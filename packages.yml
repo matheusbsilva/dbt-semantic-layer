@@ -1,0 +1,5 @@
+# dbt Hub (hub.getdbt.com) is not reachable from this environment, so dbt_utils
+# is sourced directly from GitHub (codeload.github.com is reachable).
+packages:
+  - git: "https://github.com/dbt-labs/dbt-utils.git"
+    revision: "1.3.0"
