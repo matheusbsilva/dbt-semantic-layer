@@ -1,0 +1,15 @@
+[project]
+name = "dbt-semantic-layer"
+version = "0.1.0"
+description = "dbt + DuckDB dimensional project (Northwind) for testing the dbt Semantic Layer on dbt-core 1.12 beta"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "dbt-core==1.12.0b3",
+    "dbt-duckdb==1.10.1",
+    "duckdb>=1.0.0",
+]
+
+[tool.uv]
+# dbt-core 1.12 is a beta (pre-release); allow uv to resolve it.
+prerelease = "allow"

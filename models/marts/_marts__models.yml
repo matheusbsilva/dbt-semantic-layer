@@ -1,0 +1,115 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Conformed date dimension, one row per calendar day.
+    columns:
+      - name: date_day
+        description: Primary key (calendar date).
+        data_tests: [unique, not_null]
+      - name: is_weekend
+        description: True for Saturday/Sunday.
+
+  - name: dim_customer
+    description: Customer dimension, one row per customer.
+    columns:
+      - name: customer_id
+        description: Primary key.
+        data_tests: [unique, not_null]
+
+  - name: dim_product
+    description: Product dimension enriched with category and supplier attributes.
+    columns:
+      - name: product_id
+        description: Primary key.
+        data_tests: [unique, not_null]
+
+  - name: dim_employee
+    description: Employee (sales rep) dimension with resolved manager name.
+    columns:
+      - name: employee_id
+        description: Primary key.
+        data_tests: [unique, not_null]
+
+  - name: dim_shipper
+    description: Shipping company dimension.
+    columns:
+      - name: shipper_id
+        description: Primary key.
+        data_tests: [unique, not_null]
+
+  - name: fct_order_items
+    description: Order-line-grain fact (one row per product per order).
+    columns:
+      - name: order_id
+        description: Part of the degenerate key; FK to fct_orders / the order.
+        data_tests: [not_null]
+      - name: product_id
+        description: FK to dim_product.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_id
+      - name: customer_id
+        description: FK to dim_customer.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+      - name: employee_id
+        description: FK to dim_employee.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_employee')
+                field: employee_id
+      - name: shipper_id
+        description: FK to dim_shipper.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_shipper')
+                field: shipper_id
+      - name: order_date_day
+        description: FK to dim_date.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: net_amount
+        description: Line revenue after discount (unit_price * quantity * (1 - discount_rate)).
+        data_tests: [not_null]
+
+  - name: fct_orders
+    description: Order-grain fact (one row per order) with fulfilment measures.
+    columns:
+      - name: order_id
+        description: Primary key.
+        data_tests: [unique, not_null]
+      - name: customer_id
+        description: FK to dim_customer.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+      - name: employee_id
+        description: FK to dim_employee.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_employee')
+                field: employee_id
+      - name: order_date_day
+        description: FK to dim_date.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: is_late
+        description: True when the order shipped after its required date.

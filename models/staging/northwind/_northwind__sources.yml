@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: northwind
+    description: >
+      Raw Northwind tables landed (as text) into the `raw` schema by
+      `scripts/load_raw.py`. Northwind is a classic sales/orders sample dataset.
+    schema: raw
+    tables:
+      - name: categories
+        description: Product categories.
+      - name: customers
+        description: Companies that place orders.
+      - name: employees
+        description: Sales employees, including a self-referencing manager (reportsTo).
+      - name: employee_territories
+        description: Many-to-many bridge between employees and sales territories.
+      - name: order_details
+        description: Order line items (one row per product per order).
+      - name: orders
+        description: Order headers.
+      - name: products
+        description: Products available for sale.
+      - name: shippers
+        description: Shipping companies used to fulfil orders.
+      - name: suppliers
+        description: Companies that supply products.
+      - name: territories
+        description: Sales territories.
